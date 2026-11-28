@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buku Catatan Klasik - Navy Edition</title>
+    <title>Jurnal Kreatif - Neo-Brutalist Edition</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Tulisan Tangan & Klasik -->
+    <!-- Google Fonts: Neo-Brutalist Display, Mono & Tulisan Tangan -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter:wght@400;500;600&family=Kalam:wght@300;400;700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@400;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome untuk Ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -18,34 +18,45 @@
             theme: {
                 extend: {
                     colors: {
-                        navy: {
-                            950: '#090e1a',
-                            900: '#0f172a',
-                            850: '#172554',
-                            800: '#1e293b',
-                            700: '#334155',
+                        ink: {
+                            DEFAULT: '#111111',
+                            soft: '#27272a',
                         },
-                        gold: {
-                            300: '#fde047',
-                            400: '#facc15',
-                            500: '#eab308',
-                            600: '#ca8a04',
-                            antique: '#d4af37',
+                        brutal: {
+                            bg: '#fdfdf9',
+                            pink: '#ff8fab',
+                            coral: '#ff7aa2',
+                            yellow: '#fde047',
+                            amber: '#facc15',
+                            mint: '#a7f3d0',
+                            emerald: '#6ee7b7',
+                            lime: '#bef264',
+                            lavender: '#c4b5fd',
+                            sky: '#bae6fd',
                         },
                         paper: {
-                            cream: '#fcfaf2',
-                            aged: '#f5f0e1',
-                            back: '#ebe4d3',
+                            cream: '#fffef9',
+                            aged: '#f7f5eb',
+                            back: '#ede9d8',
                             line: '#cbd5e1',
-                            margin: '#fda4af'
+                            margin: '#ff7aa2'
                         }
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        heavy: ['"Archivo Black"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
                         caveat: ['Caveat', 'cursive'],
                         patrick: ['Patrick Hand', 'cursive'],
                         kalam: ['Kalam', 'cursive'],
+                    },
+                    boxShadow: {
+                        'brutal-xs': '2px 2px 0px #111111',
+                        'brutal-sm': '3px 3px 0px #111111',
+                        'brutal': '4px 4px 0px #111111',
+                        'brutal-md': '6px 6px 0px #111111',
+                        'brutal-lg': '8px 8px 0px #111111',
                     }
                 }
             }
@@ -53,31 +64,53 @@
     </script>
 
     <style>
+        /* Latar Belakang Grid Arsitektural ala Portofolio Neo-Brutalist */
+        .portfolio-grid-bg {
+            background-color: #fdfdf9;
+            background-image: 
+                linear-gradient(to right, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(17, 17, 17, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Tombol Taktil Neo-Brutalist */
+        .brutal-btn {
+            border: 2px solid #111111;
+            box-shadow: 3px 3px 0px #111111;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+        }
+        .brutal-btn:hover:not(:disabled) {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #111111;
+        }
+        .brutal-btn:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #111111;
+        }
+
         /* Tekstur Kertas & Garis Buku Tulis Realistis */
         .notebook-paper {
-            background-color: #fcfaf2;
+            background-color: #fffef9;
             background-image: 
-                /* Garis margin merah muda vertikal di kiri */
-                linear-gradient(90deg, transparent 54px, #fda4af 54px, #fda4af 56px, transparent 56px),
+                /* Garis margin coral/pink vertikal di kiri */
+                linear-gradient(90deg, transparent 54px, #ff7aa2 54px, #ff7aa2 56px, transparent 56px),
                 /* Garis buku tulis horizontal dengan jarak 36px */
                 repeating-linear-gradient(transparent, transparent 35px, #cbd5e1 35px, #cbd5e1 36px);
             background-size: 100% 100%, 100% 36px;
             background-position: 0 0, 0 0;
-            box-shadow: 
-                inset 22px 0 32px -15px rgba(9, 14, 26, 0.16),
-                0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            border: 3px solid #111111;
         }
 
         /* Responsif margin untuk layar HP */
         @media (max-width: 640px) {
             .notebook-paper {
                 background-image: 
-                    linear-gradient(90deg, transparent 36px, #fda4af 36px, #fda4af 38px, transparent 38px),
+                    linear-gradient(90deg, transparent 36px, #ff7aa2 36px, #ff7aa2 38px, transparent 38px),
                     repeating-linear-gradient(transparent, transparent 35px, #cbd5e1 35px, #cbd5e1 36px);
             }
         }
 
-        /* Tumpukan Tepi Kertas Fisik (Ketebalan Buku di Sisi Kanan & Bawah) */
+        /* Tumpukan Tepi Kertas Fisik dengan Garis Tepi Hitam Tegas */
         .book-page-stack {
             position: relative;
         }
@@ -85,45 +118,32 @@
         .book-page-stack::after {
             content: '';
             position: absolute;
-            border-radius: 4px 16px 16px 4px;
+            border-radius: 8px 18px 18px 8px;
+            border: 2.5px solid #111111;
             pointer-events: none;
             transition: all 0.3s ease;
         }
         .book-page-stack::before {
-            top: 5px;
-            right: -6px;
-            bottom: -5px;
-            left: 6px;
-            background: repeating-linear-gradient(
-                to bottom,
-                #f2ecdc 0px,
-                #e4dcc8 2px,
-                #f8f4e8 4px
-            );
-            box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.45);
+            top: 6px;
+            right: -7px;
+            bottom: -6px;
+            left: 7px;
+            background-color: #fde047;
             z-index: 1;
         }
         .book-page-stack::after {
-            top: 10px;
-            right: -11px;
-            bottom: -10px;
-            left: 11px;
-            background: repeating-linear-gradient(
-                to right,
-                #dfd6c1 0px,
-                #efe9d8 2px,
-                #d6ccb4 4px
-            );
-            box-shadow: 4px 10px 18px rgba(0, 0, 0, 0.65);
+            top: 12px;
+            right: -13px;
+            bottom: -12px;
+            left: 13px;
+            background-color: #a7f3d0;
+            box-shadow: 5px 5px 0px #111111;
             z-index: 0;
         }
 
-        /* Jahitan Sampul Kulit Navy Blue */
-        .leather-stitching {
-            box-shadow: 
-                inset 0 0 0 2px rgba(9, 14, 26, 0.8),
-                inset 0 0 0 4px rgba(212, 175, 55, 0.35),
-                0 28px 65px rgba(0, 0, 0, 0.88);
+        /* Sampul Buku Neo-Brutalist */
+        .brutal-cover {
+            box-shadow: 8px 8px 0px #111111;
         }
 
         /* Penyelarasan Teks Sempurna dengan Garis Buku (line-height = 36px) */
@@ -136,49 +156,49 @@
             overflow: hidden;
         }
 
-        /* Jilid Spiral Kiri */
+        /* Jilid Spiral Kiri dengan Kontras Hitam Tegas */
         .spiral-binding {
             background: repeating-linear-gradient(
                 to bottom,
                 transparent 0px,
-                transparent 14px,
-                #1e293b 14px,
-                #64748b 18px,
-                #cbd5e1 20px,
-                #0f172a 22px,
-                transparent 22px,
+                transparent 13px,
+                #111111 13px,
+                #fde047 16px,
+                #111111 21px,
+                transparent 21px,
                 transparent 36px
             );
         }
 
         /* Efek Lubang Kertas Spiral */
         .spiral-holes {
-            background-image: radial-gradient(circle at 18px 18px, #0f172a 5px, #94a3b8 6px, transparent 7px);
+            background-image: radial-gradient(circle at 18px 18px, #111111 5.5px, #ff8fab 6.5px, transparent 7.5px);
             background-size: 36px 36px;
             background-repeat: repeat-y;
         }
 
         @media (max-width: 640px) {
             .spiral-holes {
-                background-image: radial-gradient(circle at 12px 18px, #0f172a 4px, #94a3b8 5px, transparent 6px);
+                background-image: radial-gradient(circle at 12px 18px, #111111 4.5px, #ff8fab 5.5px, transparent 6.5px);
             }
         }
 
-        /* Custom Scrollbar bertema Navy & Gold */
+        /* Custom Scrollbar bertema Neo-Brutalist */
         ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+            width: 9px;
+            height: 9px;
         }
         ::-webkit-scrollbar-track {
-            background: #0f172a;
+            background: #fdfdf9;
+            border-left: 2px solid #111111;
         }
         ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 4px;
-            border: 1px solid #d4af37;
+            background: #ff8fab;
+            border: 2px solid #111111;
+            border-radius: 6px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #475569;
+            background: #fde047;
         }
 
         /* =========================================================
@@ -193,8 +213,8 @@
         .corner-curl {
             position: absolute;
             bottom: 0;
-            width: 56px;
-            height: 56px;
+            width: 58px;
+            height: 58px;
             z-index: 35;
             cursor: grab;
             user-select: none;
@@ -208,10 +228,8 @@
         /* Pojok Kanan Bawah (Halaman Berikutnya) */
         .corner-curl-right {
             right: 0;
-            border-bottom-right-radius: 16px;
-            /* Area segitiga yang terbuka menunjukkan halaman di bawahnya */
-            background: linear-gradient(135deg, transparent 48%, rgba(15, 23, 42, 0.14) 50%, #f3ede0 52%, #e6dec8 100%);
-            box-shadow: -4px -4px 10px rgba(15, 23, 42, 0.18);
+            border-bottom-right-radius: 14px;
+            background: linear-gradient(135deg, transparent 47%, #111111 48%, #111111 51%, #fde047 52%, #facc15 100%);
         }
         /* Flap segitiga bagian belakang kertas yang terlipat ke atas */
         .corner-curl-right::before {
@@ -221,24 +239,24 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(315deg, transparent 50%, #e7decb 51%, #fcfaf2 78%, #dcd3be 100%);
+            background: linear-gradient(315deg, transparent 48%, #111111 49%, #111111 51.5%, #fffef9 52.5%, #f3f0e2 100%);
             border-top-left-radius: 8px;
-            box-shadow: -3px -3px 8px rgba(0, 0, 0, 0.22);
+            border-top: 2px solid #111111;
+            border-left: 2px solid #111111;
             pointer-events: none;
         }
 
         /* Saat hover di pojok kanan bawah -> lipatan terangkat lebih lebar untuk mengintip */
         .corner-curl-right:hover {
-            width: 155px;
-            height: 155px;
+            width: 162px;
+            height: 162px;
         }
 
         /* Pojok Kiri Bawah (Halaman Sebelumnya) */
         .corner-curl-left {
             left: 34px;
             border-bottom-left-radius: 6px;
-            background: linear-gradient(225deg, transparent 48%, rgba(15, 23, 42, 0.14) 50%, #f3ede0 52%, #e6dec8 100%);
-            box-shadow: 4px -4px 10px rgba(15, 23, 42, 0.18);
+            background: linear-gradient(225deg, transparent 47%, #111111 48%, #111111 51%, #a7f3d0 52%, #6ee7b7 100%);
         }
         @media (max-width: 640px) {
             .corner-curl-left {
@@ -252,14 +270,15 @@
             right: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(45deg, transparent 50%, #e7decb 51%, #fcfaf2 78%, #dcd3be 100%);
+            background: linear-gradient(45deg, transparent 48%, #111111 49%, #111111 51.5%, #fffef9 52.5%, #f3f0e2 100%);
             border-top-right-radius: 8px;
-            box-shadow: 3px -3px 8px rgba(0, 0, 0, 0.22);
+            border-top: 2px solid #111111;
+            border-right: 2px solid #111111;
             pointer-events: none;
         }
         .corner-curl-left:hover {
-            width: 155px;
-            height: 155px;
+            width: 162px;
+            height: 162px;
         }
 
         /* Overlay Lembar Kertas 3D yang Terlipat Penuh saat Animasi Flip */
@@ -269,39 +288,36 @@
             z-index: 40;
             transform-style: preserve-3d;
             pointer-events: none;
-            border-radius: 6px 16px 16px 6px;
+            border-radius: 8px 18px 18px 8px;
         }
         .flip-sheet-front,
         .flip-sheet-back {
             position: absolute;
             inset: 0;
             backface-visibility: hidden;
-            border-radius: 6px 16px 16px 6px;
+            border-radius: 8px 18px 18px 8px;
             overflow: hidden;
         }
         .flip-sheet-back {
             transform: rotateY(180deg);
-            background-color: #efe9d8;
-            background-image: repeating-linear-gradient(transparent, transparent 35px, rgba(203, 213, 225, 0.45) 35px, rgba(203, 213, 225, 0.45) 36px);
+            background-color: #f7f5eb;
+            border: 3px solid #111111;
+            background-image: repeating-linear-gradient(transparent, transparent 35px, rgba(17, 17, 17, 0.08) 35px, rgba(17, 17, 17, 0.08) 36px);
         }
 
         /* Animasi Melipat ke Halaman Berikutnya (Kanan ke Kiri) */
         @keyframes foldToNext {
             0% {
                 transform: rotateY(0deg) skewY(0deg);
-                box-shadow: 0 10px 25px rgba(0,0,0,0.3);
             }
             35% {
                 transform: rotateY(-58deg) skewY(3.5deg) scale(1.015);
-                box-shadow: -25px 15px 45px rgba(9, 14, 26, 0.55);
             }
             70% {
                 transform: rotateY(-128deg) skewY(-2deg) scale(1.01);
-                box-shadow: 25px 15px 45px rgba(9, 14, 26, 0.45);
             }
             100% {
                 transform: rotateY(-180deg) skewY(0deg);
-                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
             }
         }
 
@@ -309,19 +325,15 @@
         @keyframes foldToPrev {
             0% {
                 transform: rotateY(-180deg) skewY(0deg);
-                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
             }
             35% {
                 transform: rotateY(-122deg) skewY(-3deg) scale(1.01);
-                box-shadow: 25px 15px 45px rgba(9, 14, 26, 0.45);
             }
             70% {
                 transform: rotateY(-52deg) skewY(3.5deg) scale(1.015);
-                box-shadow: -25px 15px 45px rgba(9, 14, 26, 0.55);
             }
             100% {
                 transform: rotateY(0deg) skewY(0deg);
-                box-shadow: 0 10px 25px rgba(0,0,0,0.3);
             }
         }
 
@@ -340,113 +352,118 @@
         }
     </style>
 </head>
-<body class="bg-navy-900 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-gold-antique selection:text-navy-950 overflow-x-hidden">
+<body class="portfolio-grid-bg text-ink min-h-screen flex flex-col font-sans selection:bg-brutal-yellow selection:text-ink overflow-x-hidden">
 
-    <!-- Notifikasi Toast (Pengganti alert) -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-navy-850 border border-gold-antique/60 text-paper-cream px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
-        <i id="toast-icon" class="fa-solid fa-circle-check text-gold-antique"></i>
-        <span id="toast-message" class="text-sm font-medium">Catatan tersimpan</span>
+    <!-- Notifikasi Toast Neo-Brutalist -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-brutal-yellow border-2 border-ink text-ink px-4 py-3 rounded-xl shadow-brutal flex items-center gap-3">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-ink text-base"></i>
+        <span id="toast-message" class="text-xs sm:text-sm font-display font-bold uppercase tracking-wide">Catatan tersimpan</span>
     </div>
 
     <!-- Modal Rekam Suara → Catatan -->
-    <div id="voice-modal" class="fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-navy-800 border border-gold-antique/40 rounded-2xl max-w-lg w-full p-6 shadow-2xl transform transition-all">
-            <div class="flex items-center gap-3 mb-4">
-                <div id="voice-mic-icon" class="w-12 h-12 rounded-full bg-navy-900 border border-gold-antique/40 flex items-center justify-center text-gold-antique text-xl transition">
+    <div id="voice-modal" class="fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-brutal-bg border-[3px] border-ink rounded-2xl max-w-lg w-full p-6 shadow-brutal-lg transform transition-all">
+            <div class="flex items-center gap-3 mb-4 pb-3 border-b-2 border-ink">
+                <div id="voice-mic-icon" class="w-12 h-12 rounded-xl bg-brutal-pink border-2 border-ink shadow-brutal-xs flex items-center justify-center text-ink text-xl transition">
                     <i class="fa-solid fa-microphone"></i>
                 </div>
                 <div class="flex-1">
-                    <h3 class="font-serif text-lg font-semibold text-white">Rekam Suara → Catatan</h3>
-                    <p id="voice-status" class="text-xs text-slate-400">Siap merekam. Tekan "Mulai" lalu bicara.</p>
+                    <span class="inline-block px-2 py-0.5 bg-brutal-lavender border border-ink rounded text-[10px] font-mono font-bold uppercase mb-0.5">Voice-to-Note</span>
+                    <h3 class="font-display text-lg font-bold text-ink uppercase tracking-tight">Rekam Suara → Catatan</h3>
+                    <p id="voice-status" class="text-xs font-mono text-zinc-600">Siap merekam. Tekan "Mulai" lalu bicara.</p>
                 </div>
-                <button onclick="closeVoiceModal()" class="w-8 h-8 rounded-lg bg-navy-900 text-slate-300 hover:text-white flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
+                <button onclick="closeVoiceModal()" class="brutal-btn w-9 h-9 rounded-xl bg-white hover:bg-brutal-pink text-ink flex items-center justify-center">
+                    <i class="fa-solid fa-xmark font-bold"></i>
                 </button>
             </div>
 
-            <div class="bg-navy-900/60 border border-slate-700 rounded-xl p-4 min-h-[120px] max-h-60 overflow-y-auto mb-4">
-                <p id="voice-transcript" class="text-slate-500 font-caveat text-xl leading-relaxed whitespace-pre-wrap">Hasil transkripsi akan muncul di sini...</p>
+            <div class="bg-white border-2 border-ink shadow-brutal-sm rounded-xl p-4 min-h-[120px] max-h-60 overflow-y-auto mb-4">
+                <p id="voice-transcript" class="text-zinc-400 font-caveat text-2xl leading-relaxed whitespace-pre-wrap">Hasil transkripsi akan muncul di sini...</p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 mb-4">
-                <label class="text-xs text-slate-400">Bahasa:</label>
-                <select id="voice-lang" class="bg-navy-900 border border-slate-600 text-paper-cream text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-gold-antique">
+            <div class="flex flex-wrap items-center gap-2 mb-5">
+                <label class="text-xs font-mono font-bold uppercase text-ink">Bahasa:</label>
+                <select id="voice-lang" class="bg-brutal-sky border-2 border-ink text-ink font-mono font-bold text-xs rounded-lg px-2.5 py-1.5 shadow-brutal-xs focus:outline-none">
                     <option value="id-ID" selected>Indonesia</option>
                     <option value="en-US">English</option>
                     <option value="ja-JP">Jepang</option>
                 </select>
-                <div id="voice-pulse" class="hidden ml-auto flex items-center gap-1.5 text-rose-400 text-xs font-medium">
-                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span> Merekam...
+                <div id="voice-pulse" class="hidden ml-auto flex items-center gap-1.5 bg-brutal-pink border-2 border-ink px-2.5 py-1 rounded-full text-ink text-xs font-mono font-bold">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-600 border border-ink animate-pulse"></span> Merekam...
                 </div>
             </div>
 
             <div class="flex flex-wrap justify-end gap-3">
-                <button id="voice-btn-start" onclick="startVoiceRecording()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium transition flex items-center gap-2 shadow">
+                <button id="voice-btn-start" onclick="startVoiceRecording()" class="brutal-btn px-4 py-2 rounded-xl bg-brutal-lime hover:bg-lime-300 text-ink text-xs sm:text-sm font-display font-bold uppercase flex items-center gap-2">
                     <i class="fa-solid fa-microphone"></i> Mulai
                 </button>
-                <button id="voice-btn-stop" onclick="stopVoiceRecording()" class="hidden px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-medium transition flex items-center gap-2 shadow">
+                <button id="voice-btn-stop" onclick="stopVoiceRecording()" class="hidden brutal-btn px-4 py-2 rounded-xl bg-brutal-pink hover:bg-pink-400 text-ink text-xs sm:text-sm font-display font-bold uppercase flex items-center gap-2">
                     <i class="fa-solid fa-stop"></i> Stop
                 </button>
-                <button id="voice-btn-insert" onclick="insertVoiceTranscript()" disabled class="px-4 py-2 rounded-xl bg-gold-antique text-navy-950 text-sm font-semibold transition flex items-center gap-2 shadow disabled:opacity-40 disabled:pointer-events-none">
+                <button id="voice-btn-insert" onclick="insertVoiceTranscript()" disabled class="brutal-btn px-4 py-2 rounded-xl bg-brutal-yellow text-ink text-xs sm:text-sm font-display font-bold uppercase flex items-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
                     <i class="fa-solid fa-plus"></i> Sisipkan ke Catatan
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Modal Konfirmasi Hapus (Pengganti confirm) -->
-    <div id="delete-modal" class="fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-navy-800 border border-gold-antique/40 rounded-2xl max-w-sm w-full p-6 shadow-2xl transform transition-all">
-            <div class="flex items-center gap-3 text-rose-400 mb-3">
-                <i class="fa-solid fa-triangle-exclamation text-xl"></i>
-                <h3 class="font-serif text-lg font-semibold text-white">Hapus Halaman Ini?</h3>
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="delete-modal" class="fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-brutal-bg border-[3px] border-ink rounded-2xl max-w-sm w-full p-6 shadow-brutal-lg transform transition-all">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-brutal-pink border-2 border-ink flex items-center justify-center text-ink">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <h3 class="font-display text-lg font-bold uppercase text-ink">Hapus Halaman Ini?</h3>
             </div>
-            <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+            <p class="text-zinc-700 text-sm mb-6 leading-relaxed font-medium">
                 Halaman catatan dan coretan di dalamnya akan dihapus secara permanen dari buku Anda.
             </p>
             <div class="flex justify-end gap-3">
-                <button onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl bg-navy-700 hover:bg-slate-600 text-slate-200 text-sm font-medium transition">
+                <button onclick="closeDeleteModal()" class="brutal-btn px-4 py-2 rounded-xl bg-white hover:bg-zinc-100 text-ink text-xs sm:text-sm font-display font-bold uppercase">
                     Batal
                 </button>
-                <button onclick="confirmDeletePage()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-medium transition shadow-lg">
+                <button onclick="confirmDeletePage()" class="brutal-btn px-4 py-2 rounded-xl bg-brutal-pink hover:bg-rose-400 text-ink text-xs sm:text-sm font-display font-bold uppercase">
                     Ya, Hapus
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Header / Bilah Alat Utama -->
-    <header class="bg-navy-950/90 backdrop-blur-md border-b border-gold-antique/30 sticky top-0 z-30 shadow-lg">
+    <!-- Header / Bilah Alat Utama (Coral Pink Header seperti Hero Banner Portofolio) -->
+    <header class="bg-brutal-pink border-b-[3px] border-ink sticky top-0 z-30 shadow-brutal-sm">
         <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
             
             <!-- Kiri: Tombol Daftar Catatan & Logo Buku -->
             <div class="flex items-center gap-3">
-                <button onclick="toggleSidebar()" class="p-2.5 rounded-xl bg-navy-800 hover:bg-navy-850 border border-gold-antique/30 text-gold-antique transition flex items-center gap-2" title="Daftar Halaman">
+                <button onclick="toggleSidebar()" class="brutal-btn p-2.5 rounded-xl bg-brutal-yellow hover:bg-amber-300 text-ink flex items-center gap-2" title="Daftar Halaman">
                     <i class="fa-solid fa-book-open"></i>
-                    <span class="hidden md:inline text-sm font-medium text-paper-cream">Daftar Isi</span>
+                    <span class="hidden md:inline text-xs font-display font-bold uppercase tracking-wide">Daftar Isi</span>
                 </button>
-                <div class="flex items-center gap-2">
-                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-navy-850 to-navy-900 border border-gold-antique flex items-center justify-center shadow-inner">
-                        <i class="fa-solid fa-feather-pointed text-gold-antique text-sm"></i>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-white border-2 border-ink shadow-brutal-xs flex items-center justify-center -rotate-3">
+                        <i class="fa-solid fa-feather-pointed text-ink text-sm"></i>
                     </div>
                     <div>
-                        <h1 class="font-serif text-base sm:text-lg font-semibold text-paper-cream tracking-wide leading-tight">
-                            Jurnal <span class="text-gold-antique">Navy</span>
-                        </h1>
-                        <p id="save-status" class="text-[10px] text-slate-400 flex items-center gap-1">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> Tersimpan otomatis
+                        <div class="flex items-center gap-1.5">
+                            <h1 class="font-heavy text-base sm:text-lg text-ink tracking-tight uppercase leading-none">
+                                JURNAL <span class="bg-brutal-yellow px-1.5 py-0.5 border border-ink rounded text-xs sm:text-sm align-middle">KREATIF</span>
+                            </h1>
+                        </div>
+                        <p id="save-status" class="text-[11px] font-mono font-bold text-ink/85 flex items-center gap-1.5 mt-1">
+                            <span class="w-2 h-2 rounded-full bg-brutal-lime border border-ink inline-block"></span> Tersimpan otomatis
                         </p>
                     </div>
                 </div>
             </div>
 
             <!-- Tengah: Sakelar Mode Utama (Ketik vs Tulis Tangan / Gambar) -->
-            <div class="flex items-center bg-navy-900 p-1 rounded-xl border border-gold-antique/30 shadow-inner">
-                <button id="btn-mode-text" onclick="setMode('text')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-2 bg-gold-antique text-navy-950 shadow">
+            <div class="flex items-center bg-white p-1 rounded-xl border-2 border-ink shadow-brutal-xs gap-1">
+                <button id="btn-mode-text" onclick="setMode('text')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs font-display font-bold uppercase transition flex items-center gap-2 bg-brutal-yellow text-ink border-2 border-ink shadow-brutal-xs">
                     <i class="fa-solid fa-keyboard"></i>
                     <span>Mode Ketik</span>
                 </button>
-                <button id="btn-mode-draw" onclick="setMode('draw')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-2 text-slate-300 hover:text-white">
+                <button id="btn-mode-draw" onclick="setMode('draw')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs font-display font-bold uppercase transition flex items-center gap-2 text-zinc-700 hover:bg-zinc-100 border-2 border-transparent">
                     <i class="fa-solid fa-pen-nib"></i>
                     <span>Coret / Tulis Tangan</span>
                 </button>
@@ -454,37 +471,37 @@
 
             <!-- Kanan: Aksi Halaman (Rekam Suara, Baru & Unduh) -->
             <div class="flex items-center gap-2">
-                <button onclick="openVoiceModal()" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-navy-850 hover:bg-blue-900 border border-gold-antique/40 text-paper-cream text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shadow" title="Rekam Suara menjadi Catatan">
-                    <i class="fa-solid fa-microphone text-gold-antique"></i>
+                <button onclick="openVoiceModal()" class="brutal-btn p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-brutal-lavender hover:bg-purple-300 text-ink text-xs font-display font-bold uppercase flex items-center gap-1.5" title="Rekam Suara menjadi Catatan">
+                    <i class="fa-solid fa-microphone"></i>
                     <span class="hidden sm:inline">Rekam Suara</span>
                 </button>
-                <button onclick="addNewPage()" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-navy-850 hover:bg-blue-900 border border-gold-antique/40 text-paper-cream text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shadow" title="Tambah Halaman Baru">
-                    <i class="fa-solid fa-file-circle-plus text-gold-antique"></i>
+                <button onclick="addNewPage()" class="brutal-btn p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-brutal-lime hover:bg-lime-300 text-ink text-xs font-display font-bold uppercase flex items-center gap-1.5" title="Tambah Halaman Baru">
+                    <i class="fa-solid fa-file-circle-plus"></i>
                     <span class="hidden sm:inline">Halaman Baru</span>
                 </button>
-                <button onclick="exportPageAsImage()" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-600 text-slate-200 text-xs sm:text-sm font-medium transition flex items-center gap-1.5" title="Unduh Halaman sebagai Gambar">
-                    <i class="fa-solid fa-download text-gold-antique"></i>
+                <button onclick="exportPageAsImage()" class="brutal-btn p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-white hover:bg-brutal-sky text-ink text-xs font-display font-bold uppercase flex items-center gap-1.5" title="Unduh Halaman sebagai Gambar">
+                    <i class="fa-solid fa-download"></i>
                     <span class="hidden sm:inline">Unduh</span>
                 </button>
             </div>
         </div>
 
         <!-- Sub-Toolbar Dinamis (Alat Tulis sesuai Mode) -->
-        <div class="bg-navy-800/95 border-t border-slate-700/70 px-3 sm:px-6 py-2">
+        <div class="bg-brutal-bg border-t-2 border-ink px-3 sm:px-6 py-2">
             <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
                 
                 <!-- Opsi Alat Mode Ketik -->
                 <div id="toolbar-text" class="flex flex-wrap items-center gap-2 sm:gap-4 w-full justify-center sm:justify-between">
                     <div class="flex items-center gap-2">
-                        <label class="text-xs text-slate-400 hidden sm:inline">Gaya Tulisan:</label>
-                        <select id="font-family-select" onchange="updateTextStyle()" class="bg-navy-900 border border-slate-600 text-paper-cream text-xs sm:text-sm rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-gold-antique">
+                        <label class="text-xs font-mono font-bold uppercase text-ink hidden sm:inline">Gaya Tulisan:</label>
+                        <select id="font-family-select" onchange="updateTextStyle()" class="bg-white border-2 border-ink text-ink font-mono font-bold text-xs rounded-lg px-2.5 py-1.5 shadow-brutal-xs focus:outline-none">
                             <option value="font-caveat">Tulisan Tangan (Caveat)</option>
                             <option value="font-patrick">Catatan Rapi (Patrick Hand)</option>
                             <option value="font-kalam">Pena Klasik (Kalam)</option>
                             <option value="font-sans">Huruf Cetak (Inter)</option>
                         </select>
 
-                        <select id="font-size-select" onchange="updateTextStyle()" class="bg-navy-900 border border-slate-600 text-paper-cream text-xs sm:text-sm rounded-lg px-2 py-1.5 focus:outline-none focus:border-gold-antique">
+                        <select id="font-size-select" onchange="updateTextStyle()" class="bg-brutal-sky border-2 border-ink text-ink font-mono font-bold text-xs rounded-lg px-2 py-1.5 shadow-brutal-xs focus:outline-none">
                             <option value="text-xl">Normal</option>
                             <option value="text-2xl" selected>Besar</option>
                             <option value="text-3xl">Ekstra</option>
@@ -492,50 +509,50 @@
                     </div>
 
                     <!-- Pilihan Warna Tinta Ketik -->
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs text-slate-400 hidden sm:inline">Tinta:</span>
-                        <button onclick="setTextColor('#172554', this)" class="ink-text-btn w-6 h-6 rounded-full bg-navy-850 ring-2 ring-gold-antique ring-offset-2 ring-offset-navy-800 transition" title="Navy Gelap"></button>
-                        <button onclick="setTextColor('#1e293b', this)" class="ink-text-btn w-6 h-6 rounded-full bg-slate-800 hover:scale-110 transition" title="Hitam Tinta"></button>
-                        <button onclick="setTextColor('#1d4ed8', this)" class="ink-text-btn w-6 h-6 rounded-full bg-blue-700 hover:scale-110 transition" title="Biru Pena"></button>
-                        <button onclick="setTextColor('#be123c', this)" class="ink-text-btn w-6 h-6 rounded-full bg-rose-700 hover:scale-110 transition" title="Merah Koreksi"></button>
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xs font-mono font-bold uppercase text-ink hidden sm:inline">Tinta:</span>
+                        <button onclick="setTextColor('#111111', this)" class="ink-text-btn w-6 h-6 rounded-full bg-ink border-2 border-ink ring-2 ring-brutal-yellow ring-offset-2 ring-offset-brutal-bg transition" title="Hitam Tinta"></button>
+                        <button onclick="setTextColor('#1d4ed8', this)" class="ink-text-btn w-6 h-6 rounded-full bg-blue-700 border-2 border-ink hover:scale-110 transition" title="Biru Pena"></button>
+                        <button onclick="setTextColor('#be123c', this)" class="ink-text-btn w-6 h-6 rounded-full bg-rose-600 border-2 border-ink hover:scale-110 transition" title="Merah Koreksi"></button>
+                        <button onclick="setTextColor('#15803d', this)" class="ink-text-btn w-6 h-6 rounded-full bg-emerald-700 border-2 border-ink hover:scale-110 transition" title="Hijau Tinta"></button>
                     </div>
                 </div>
 
                 <!-- Opsi Alat Mode Gambar / Coretan -->
                 <div id="toolbar-draw" class="hidden flex-wrap items-center gap-2 sm:gap-4 w-full justify-center sm:justify-between">
                     <!-- Alat Pena vs Penghapus -->
-                    <div class="flex items-center gap-1.5">
-                        <button id="tool-pen" onclick="setDrawTool('pen')" class="px-3 py-1.5 rounded-lg bg-gold-antique text-navy-950 text-xs font-semibold flex items-center gap-1.5 shadow">
+                    <div class="flex items-center gap-2">
+                        <button id="tool-pen" onclick="setDrawTool('pen')" class="px-3 py-1.5 rounded-lg bg-brutal-yellow text-ink border-2 border-ink shadow-brutal-xs text-xs font-display font-bold uppercase flex items-center gap-1.5">
                             <i class="fa-solid fa-pen"></i> Pena
                         </button>
-                        <button id="tool-highlighter" onclick="setDrawTool('highlighter')" class="px-3 py-1.5 rounded-lg bg-navy-900 text-slate-300 hover:text-white border border-slate-600 text-xs font-medium flex items-center gap-1.5">
-                            <i class="fa-solid fa-highlighter text-yellow-400"></i> Stabilo
+                        <button id="tool-highlighter" onclick="setDrawTool('highlighter')" class="px-3 py-1.5 rounded-lg bg-white text-ink hover:bg-brutal-yellow/40 border-2 border-ink text-xs font-display font-bold uppercase flex items-center gap-1.5">
+                            <i class="fa-solid fa-highlighter text-amber-500"></i> Stabilo
                         </button>
-                        <button id="tool-eraser" onclick="setDrawTool('eraser')" class="px-3 py-1.5 rounded-lg bg-navy-900 text-slate-300 hover:text-white border border-slate-600 text-xs font-medium flex items-center gap-1.5">
+                        <button id="tool-eraser" onclick="setDrawTool('eraser')" class="px-3 py-1.5 rounded-lg bg-white text-ink hover:bg-brutal-pink/40 border-2 border-ink text-xs font-display font-bold uppercase flex items-center gap-1.5">
                             <i class="fa-solid fa-eraser"></i> Penghapus
                         </button>
                     </div>
 
                     <!-- Warna Tinta Canvas -->
                     <div class="flex items-center gap-2">
-                        <button onclick="setDrawColor('#0f172a', this)" class="ink-draw-btn w-6 h-6 rounded-full bg-slate-900 ring-2 ring-gold-antique ring-offset-2 ring-offset-navy-800 transition" title="Tinta Hitam"></button>
-                        <button onclick="setDrawColor('#1d4ed8', this)" class="ink-draw-btn w-6 h-6 rounded-full bg-blue-700 hover:scale-110 transition" title="Tinta Biru"></button>
-                        <button onclick="setDrawColor('#be123c', this)" class="ink-draw-btn w-6 h-6 rounded-full bg-rose-700 hover:scale-110 transition" title="Tinta Merah"></button>
-                        <button onclick="setDrawColor('#15803d', this)" class="ink-draw-btn w-6 h-6 rounded-full bg-emerald-700 hover:scale-110 transition" title="Tinta Hijau"></button>
-                        <button onclick="setDrawColor('#eab308', this)" class="ink-draw-btn w-6 h-6 rounded-full bg-yellow-400 hover:scale-110 transition" title="Stabilo Kuning"></button>
+                        <button onclick="setDrawColor('#111111', this)" class="ink-draw-btn w-6 h-6 rounded-full bg-ink border-2 border-ink ring-2 ring-brutal-yellow ring-offset-2 ring-offset-brutal-bg transition" title="Tinta Hitam"></button>
+                        <button onclick="setDrawColor('#1d4ed8', this)" class="ink-draw-btn w-6 h-6 rounded-full bg-blue-700 border-2 border-ink hover:scale-110 transition" title="Tinta Biru"></button>
+                        <button onclick="setDrawColor('#be123c', this)" class="ink-draw-btn w-6 h-6 rounded-full bg-rose-600 border-2 border-ink hover:scale-110 transition" title="Tinta Merah"></button>
+                        <button onclick="setDrawColor('#15803d', this)" class="ink-draw-btn w-6 h-6 rounded-full bg-emerald-700 border-2 border-ink hover:scale-110 transition" title="Tinta Hijau"></button>
+                        <button onclick="setDrawColor('#fde047', this)" class="ink-draw-btn w-6 h-6 rounded-full bg-brutal-yellow border-2 border-ink hover:scale-110 transition" title="Stabilo Kuning"></button>
                     </div>
 
                     <!-- Ketebalan & Aksi Canvas -->
                     <div class="flex items-center gap-2">
-                        <div class="flex items-center gap-1.5 bg-navy-900 px-2.5 py-1 rounded-lg border border-slate-700">
-                            <i class="fa-solid fa-circle text-[6px] text-slate-400"></i>
-                            <input id="brush-size" type="range" min="1" max="16" value="3" class="w-16 sm:w-20 accent-gold-antique cursor-pointer" title="Ketebalan Goresan">
-                            <i class="fa-solid fa-circle text-[12px] text-slate-400"></i>
+                        <div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border-2 border-ink shadow-brutal-xs">
+                            <i class="fa-solid fa-circle text-[6px] text-ink"></i>
+                            <input id="brush-size" type="range" min="1" max="16" value="3" class="w-16 sm:w-20 accent-ink cursor-pointer" title="Ketebalan Goresan">
+                            <i class="fa-solid fa-circle text-[12px] text-ink"></i>
                         </div>
-                        <button onclick="undoCanvas()" class="p-1.5 px-2.5 rounded-lg bg-navy-900 hover:bg-slate-700 border border-slate-600 text-slate-300 text-xs" title="Urungkan Goresan">
+                        <button onclick="undoCanvas()" class="brutal-btn p-1.5 px-2.5 rounded-lg bg-white hover:bg-brutal-sky text-ink text-xs font-bold" title="Urungkan Goresan">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <button onclick="clearCanvas()" class="p-1.5 px-2.5 rounded-lg bg-navy-900 hover:bg-rose-900/60 border border-slate-600 text-rose-300 text-xs flex items-center gap-1" title="Bersihkan Semua Coretan">
+                        <button onclick="clearCanvas()" class="brutal-btn p-1.5 px-2.5 rounded-lg bg-brutal-pink hover:bg-rose-300 text-ink text-xs font-display font-bold uppercase flex items-center gap-1" title="Bersihkan Semua Coretan">
                             <i class="fa-solid fa-broom"></i> <span class="hidden sm:inline">Bersihkan</span>
                         </button>
                     </div>
@@ -546,94 +563,96 @@
     </header>
 
     <!-- Drawer / Sidebar Daftar Isi Halaman -->
-    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-navy-950/70 backdrop-blur-xs z-40 hidden transition-opacity"></div>
-    <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] bg-navy-950 border-r-2 border-gold-antique/40 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-ink/50 backdrop-blur-xs z-40 hidden transition-opacity"></div>
+    <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] bg-brutal-bg border-r-[3px] border-ink z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-brutal-lg">
         <!-- Sampul Dalam Sidebar -->
-        <div class="p-5 bg-gradient-to-br from-navy-850 to-navy-950 border-b border-gold-antique/30 flex items-center justify-between">
+        <div class="p-5 bg-brutal-mint border-b-[3px] border-ink flex items-center justify-between">
             <div>
-                <span class="text-[10px] uppercase tracking-widest text-gold-antique font-semibold">Arsip Pribadi</span>
-                <h2 class="font-serif text-xl text-paper-cream font-bold">Daftar Halaman</h2>
+                <span class="inline-block px-2 py-0.5 bg-brutal-yellow border border-ink rounded text-[10px] font-mono uppercase tracking-wider text-ink font-bold mb-1">Arsip Kreatif</span>
+                <h2 class="font-heavy text-xl text-ink uppercase tracking-tight">Daftar Halaman</h2>
             </div>
-            <button onclick="toggleSidebar()" class="w-8 h-8 rounded-lg bg-navy-800 text-slate-300 hover:text-white flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
+            <button onclick="toggleSidebar()" class="brutal-btn w-9 h-9 rounded-xl bg-white hover:bg-brutal-pink text-ink flex items-center justify-center">
+                <i class="fa-solid fa-xmark font-bold"></i>
             </button>
         </div>
 
         <!-- Pencarian Catatan -->
-        <div class="p-3 border-b border-slate-800">
+        <div class="p-3 border-b-2 border-ink bg-white">
             <div class="relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                <input type="text" id="search-notes" oninput="renderPageList()" placeholder="Cari judul atau isi catatan..." class="w-full bg-navy-900 border border-slate-700 rounded-xl pl-8 pr-3 py-2 text-xs text-paper-cream placeholder-slate-500 focus:outline-none focus:border-gold-antique">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-ink text-xs"></i>
+                <input type="text" id="search-notes" oninput="renderPageList()" placeholder="Cari judul atau isi catatan..." class="w-full bg-brutal-bg border-2 border-ink rounded-xl pl-8 pr-3 py-2 text-xs font-mono text-ink placeholder-zinc-500 shadow-brutal-xs focus:outline-none focus:bg-brutal-yellow/20">
             </div>
         </div>
 
         <!-- Daftar Halaman -->
-        <div id="pages-list" class="flex-1 overflow-y-auto p-3 space-y-2">
+        <div id="pages-list" class="flex-1 overflow-y-auto p-3 space-y-2.5 portfolio-grid-bg">
             <!-- Diisi secara dinamis oleh JavaScript -->
         </div>
 
         <!-- Footer Sidebar -->
-        <div class="p-4 border-t border-slate-800 bg-navy-900/50">
-            <button onclick="addNewPage(); toggleSidebar();" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-gold-antique to-amber-500 text-navy-950 font-semibold text-sm shadow-lg hover:brightness-110 transition flex items-center justify-center gap-2">
+        <div class="p-4 border-t-[3px] border-ink bg-brutal-pink">
+            <button onclick="addNewPage(); toggleSidebar();" class="brutal-btn w-full py-2.5 rounded-xl bg-brutal-yellow hover:bg-amber-300 text-ink font-display font-bold uppercase text-sm flex items-center justify-center gap-2">
                 <i class="fa-solid fa-plus"></i> Tambah Lembar Baru
             </button>
         </div>
     </aside>
 
-    <!-- Area Meja Kerja Utama (Background Navy Blue dengan Pencahayaan Lembut) -->
-    <main class="flex-1 py-6 sm:py-10 px-2 sm:px-6 flex flex-col items-center justify-start relative bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-navy-850 via-navy-900 to-navy-950">
+    <!-- Area Meja Kerja Utama (Background Grid Putih-Krem ala Portofolio) -->
+    <main class="flex-1 py-6 sm:py-10 px-2 sm:px-6 flex flex-col items-center justify-start relative">
         
-        <!-- Sampul Belakang Buku (Hardcover Kulit Navy Blue dengan Jahitan & Sudut Emas) -->
-        <div class="w-full max-w-4xl bg-gradient-to-br from-navy-900 via-navy-950 to-navy-900 p-2.5 sm:p-5 rounded-2xl sm:rounded-3xl leather-stitching border-2 border-gold-antique/60 relative">
+        <!-- Sampul Buku Neo-Brutalist (Color-Blocked Mint Green dengan Border Hitam Tebal & Hard Shadow) -->
+        <div class="w-full max-w-4xl bg-brutal-mint p-2.5 sm:p-5 rounded-2xl sm:rounded-3xl brutal-cover border-[3px] border-ink relative">
             
-            <!-- Pembatas Pita Buku (Ribbon Bookmark Navy & Emas) -->
-            <div class="hidden sm:flex flex-col items-center absolute -top-2 right-12 z-30 pointer-events-none drop-shadow-lg">
-                <div class="w-6 h-10 bg-gradient-to-b from-navy-850 to-navy-950 border-x border-gold-antique/70 relative">
-                    <div class="w-0.5 h-full bg-gold-antique/50 mx-auto"></div>
+            <!-- Pembatas Pita Buku (Ribbon Bookmark Coral & Yellow) -->
+            <div class="hidden sm:flex flex-col items-center absolute -top-2.5 right-14 z-30 pointer-events-none">
+                <div class="w-7 h-11 bg-brutal-pink border-x-2 border-t-2 border-ink relative flex justify-center">
+                    <div class="w-1.5 h-full bg-brutal-yellow border-x border-ink"></div>
                 </div>
-                <div class="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[8px] border-t-navy-950"></div>
+                <div class="w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[10px] border-t-ink"></div>
             </div>
 
-            <!-- Ornamen Sudut Emas Sampul -->
-            <div class="hidden sm:block absolute top-2.5 right-2.5 w-7 h-7 border-t-2 border-r-2 border-gold-antique rounded-tr-xl pointer-events-none"></div>
-            <div class="hidden sm:block absolute bottom-2.5 right-2.5 w-7 h-7 border-b-2 border-r-2 border-gold-antique rounded-br-xl pointer-events-none"></div>
+            <!-- Stiker Sudut Neo-Brutalist pada Sampul -->
+            <div class="hidden sm:flex items-center gap-1 absolute -top-3.5 left-8 bg-brutal-yellow border-2 border-ink px-2.5 py-0.5 rounded-md shadow-brutal-xs -rotate-2 z-30 pointer-events-none">
+                <span class="w-2 h-2 rounded-full bg-brutal-pink border border-ink"></span>
+                <span class="font-mono font-bold text-[10px] uppercase tracking-wider text-ink">NOTEBOOK // 2026</span>
+            </div>
 
             <!-- Wadah Tumpukan Kertas Fisik & Perspektif 3D -->
-            <div class="book-page-stack book-perspective mr-1.5 sm:mr-2.5 mb-2">
+            <div class="book-page-stack book-perspective mr-2 sm:mr-3.5 mb-2.5">
                 
                 <!-- Lembar Kertas Buku Catatan Aktif -->
-                <div id="notebook-sheet" class="notebook-paper rounded-l-md rounded-r-2xl min-h-[760px] sm:min-h-[840px] relative overflow-hidden flex flex-col z-10">
+                <div id="notebook-sheet" class="notebook-paper rounded-l-lg rounded-r-2xl min-h-[760px] sm:min-h-[840px] relative overflow-hidden flex flex-col z-10">
                     
                     <!-- Efek Lubang & Kawat Spiral di Sisi Kiri -->
                     <div class="absolute top-0 bottom-0 left-0 w-9 sm:w-12 spiral-holes pointer-events-none z-20"></div>
                     <div class="hidden sm:block absolute top-0 bottom-0 -left-1.5 w-5 spiral-binding pointer-events-none z-20"></div>
 
                     <!-- Bagian Kepala Halaman (Header Kertas: Tanggal, Judul, No. Halaman) -->
-                    <div class="pl-11 sm:pl-16 pr-4 sm:pr-8 pt-5 pb-2 border-b-2 border-slate-300/80 bg-paper-aged/40 z-10">
-                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 mb-2">
+                    <div class="pl-11 sm:pl-16 pr-4 sm:pr-8 pt-5 pb-3 border-b-2 border-ink bg-paper-aged/90 z-10">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-ink mb-2.5">
                             <!-- Input Tanggal -->
-                            <div class="flex items-center gap-1.5 bg-white/60 px-2.5 py-1 rounded-lg border border-slate-300/70">
-                                <i class="fa-regular fa-calendar text-navy-850"></i>
-                                <input type="text" id="note-date" onchange="saveCurrentPage()" class="bg-transparent text-slate-700 font-medium focus:outline-none w-36 sm:w-44" placeholder="Tanggal catatan...">
+                            <div class="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border-2 border-ink shadow-brutal-xs">
+                                <i class="fa-regular fa-calendar text-ink"></i>
+                                <input type="text" id="note-date" onchange="saveCurrentPage()" class="bg-transparent text-ink font-mono font-bold text-xs focus:outline-none w-36 sm:w-48" placeholder="Tanggal catatan...">
                             </div>
 
                             <!-- Nomor Halaman, Status Lipatan & Tombol Hapus -->
                             <div class="flex items-center gap-2">
-                                <span id="fold-status-pill" class="hidden md:inline-flex items-center gap-1 text-[11px] text-slate-600 bg-white/70 border border-slate-300 px-2.5 py-0.5 rounded-full" title="Status halaman yang dapat dilipat">
-                                    <i class="fa-solid fa-book-open-reader text-navy-850"></i>
+                                <span id="fold-status-pill" class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-ink bg-brutal-sky border-2 border-ink px-2.5 py-0.5 rounded-full shadow-brutal-xs" title="Status halaman yang dapat dilipat">
+                                    <i class="fa-solid fa-book-open-reader"></i>
                                     <span id="fold-status-text">Tersedia lipatan berikutnya</span>
                                 </span>
-                                <span id="page-indicator" class="font-serif italic font-semibold text-navy-850 bg-gold-antique/20 border border-gold-antique/40 px-3 py-0.5 rounded-full text-xs sm:text-sm">
+                                <span id="page-indicator" class="font-mono font-bold text-ink bg-brutal-yellow border-2 border-ink px-3 py-0.5 rounded-full shadow-brutal-xs text-xs">
                                     Halaman 1 dari 1
                                 </span>
-                                <button onclick="openDeleteModal()" class="p-1.5 text-slate-400 hover:text-rose-600 transition rounded-lg hover:bg-rose-50" title="Hapus Halaman Ini">
-                                    <i class="fa-solid fa-trash-can text-sm"></i>
+                                <button onclick="openDeleteModal()" class="brutal-btn p-1.5 px-2 text-ink bg-white hover:bg-brutal-pink rounded-lg" title="Hapus Halaman Ini">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
                                 </button>
                             </div>
                         </div>
 
                         <!-- Judul Catatan -->
-                        <input type="text" id="note-title" oninput="saveCurrentPage()" placeholder="Tulis Judul Catatan di Sini..." class="w-full bg-transparent font-serif text-xl sm:text-2xl font-bold text-navy-900 placeholder-slate-400 focus:outline-none py-1">
+                        <input type="text" id="note-title" oninput="saveCurrentPage()" placeholder="TULIS JUDUL CATATAN DI SINI..." class="w-full bg-transparent font-heavy text-xl sm:text-2xl text-ink placeholder-zinc-400 focus:outline-none py-1 tracking-tight">
                     </div>
 
                     <!-- Area Penulisan & Kanvas (Bertumpuk Sempurna) -->
@@ -644,7 +663,7 @@
                             id="note-textarea" 
                             oninput="handleTextInput()"
                             placeholder="Mulai mengetik catatan Anda di sini, atau beralih ke mode 'Coret / Tulis Tangan' di atas untuk menulis langsung dengan pena..."
-                            class="lined-textarea font-caveat text-2xl text-navy-850 w-full h-full min-h-[648px] pl-11 sm:pl-16 pr-4 sm:pr-8 pt-0 pb-12 z-10 relative placeholder-slate-400/70"
+                            class="lined-textarea font-caveat text-2xl text-ink w-full h-full min-h-[648px] pl-11 sm:pl-16 pr-4 sm:pr-8 pt-0 pb-12 z-10 relative placeholder-zinc-400"
                         ></textarea>
 
                         <!-- Lapisan 2: Canvas Transparan (Untuk Menulis Tangan / Menggambar Bebas) -->
@@ -656,17 +675,17 @@
                     </div>
 
                     <!-- Navigasi Halaman Bawah Kertas -->
-                    <div class="pl-11 sm:pl-16 pr-16 sm:pr-24 py-3 bg-paper-aged/70 border-t border-slate-300/70 flex items-center justify-between z-20 relative">
-                        <button id="btn-prev-page" onclick="prevPage()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-navy-900 text-xs sm:text-sm font-medium transition flex items-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none shadow-xs">
+                    <div class="pl-11 sm:pl-16 pr-16 sm:pr-24 py-3 bg-paper-aged border-t-2 border-ink flex items-center justify-between z-20 relative">
+                        <button id="btn-prev-page" onclick="prevPage()" class="brutal-btn px-3 py-1.5 rounded-xl bg-white hover:bg-brutal-sky text-ink text-xs font-display font-bold uppercase flex items-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none">
                             <i class="fa-solid fa-chevron-left text-xs"></i> Sebelumnya
                         </button>
 
-                        <span id="mode-badge" class="text-[11px] sm:text-xs font-medium text-slate-500 flex items-center gap-1.5">
-                            <i class="fa-solid fa-keyboard text-navy-850"></i> Mode Ketik Aktif
+                        <span id="mode-badge" class="text-[11px] font-mono font-bold text-ink bg-white border border-ink px-2.5 py-1 rounded-md flex items-center gap-1.5">
+                            <i class="fa-solid fa-keyboard"></i> Mode Ketik Aktif
                         </span>
 
-                        <button id="btn-next-page" onclick="nextPage()" class="px-3 py-1.5 rounded-xl bg-navy-850 hover:bg-navy-900 text-paper-cream text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shadow-sm">
-                            <span id="next-btn-label">Berikutnya</span> <i class="fa-solid fa-chevron-right text-xs text-gold-antique"></i>
+                        <button id="btn-next-page" onclick="nextPage()" class="brutal-btn px-3 py-1.5 rounded-xl bg-brutal-yellow hover:bg-amber-300 text-ink text-xs font-display font-bold uppercase flex items-center gap-1.5">
+                            <span id="next-btn-label">Berikutnya</span> <i class="fa-solid fa-chevron-right text-xs"></i>
                         </button>
                     </div>
 
@@ -677,28 +696,28 @@
                     <!-- Lipatan Sudut Kiri Bawah (Halaman Sebelumnya) -->
                     <div id="corner-curl-left" class="corner-curl corner-curl-left group hidden" title="Seret atau klik untuk membalik ke halaman sebelumnya">
                         <!-- Panel Intip Halaman Sebelumnya (Muncul saat hover/drag) -->
-                        <div id="peek-card-left" class="opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none absolute bottom-3 left-3 w-32 sm:w-36 bg-paper-cream/95 border border-slate-300 rounded-lg p-2 shadow-lg z-40">
-                            <div class="text-[9px] font-bold uppercase tracking-wider text-navy-850 flex items-center gap-1">
-                                <i class="fa-solid fa-arrow-left text-gold-antique"></i> <span id="peek-left-num">Hal. 1</span>
+                        <div id="peek-card-left" class="opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none absolute bottom-3 left-3 w-36 sm:w-40 bg-brutal-mint border-2 border-ink rounded-xl p-2.5 shadow-brutal z-40">
+                            <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-ink flex items-center gap-1">
+                                <i class="fa-solid fa-arrow-left"></i> <span id="peek-left-num">Hal. 1</span>
                             </div>
-                            <div id="peek-left-title" class="font-serif text-xs font-bold text-slate-800 truncate mt-0.5">Judul Sebelumnya</div>
-                            <div id="peek-left-snippet" class="font-caveat text-sm text-slate-600 line-clamp-2 leading-tight mt-0.5">Cuplikan isi...</div>
+                            <div id="peek-left-title" class="font-display text-xs font-bold text-ink truncate mt-0.5">Judul Sebelumnya</div>
+                            <div id="peek-left-snippet" class="font-caveat text-base text-zinc-800 line-clamp-2 leading-tight mt-0.5">Cuplikan isi...</div>
                         </div>
                     </div>
 
                     <!-- Lipatan Sudut Kanan Bawah (Halaman Berikutnya / Tambah Halaman) -->
                     <div id="corner-curl-right" class="corner-curl corner-curl-right group" title="Arahkan kursor untuk mengintip, seret atau klik untuk melipat halaman">
                         <!-- Ikon "+" halus jika berada di halaman terakhir -->
-                        <div id="last-page-plus-badge" class="hidden absolute bottom-2 right-2 w-5 h-5 rounded-full bg-navy-850 text-gold-antique text-[10px] flex items-center justify-center shadow pointer-events-none z-40">
-                            <i class="fa-solid fa-plus"></i>
+                        <div id="last-page-plus-badge" class="hidden absolute bottom-2 right-2 w-5 h-5 rounded-full bg-brutal-lime border-2 border-ink text-ink text-[10px] flex items-center justify-center pointer-events-none z-40">
+                            <i class="fa-solid fa-plus font-bold"></i>
                         </div>
                         <!-- Panel Intip Halaman Berikutnya (Muncul saat hover/drag) -->
-                        <div id="peek-card-right" class="opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none absolute bottom-3 right-3 w-32 sm:w-36 bg-paper-cream/95 border border-slate-300 rounded-lg p-2 shadow-lg text-right z-40">
-                            <div class="text-[9px] font-bold uppercase tracking-wider text-navy-850 flex items-center justify-end gap-1">
-                                <span id="peek-right-num">Hal. 2</span> <i class="fa-solid fa-arrow-right text-gold-antique"></i>
+                        <div id="peek-card-right" class="opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none absolute bottom-3 right-3 w-36 sm:w-40 bg-brutal-yellow border-2 border-ink rounded-xl p-2.5 shadow-brutal text-right z-40">
+                            <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-ink flex items-center justify-end gap-1">
+                                <span id="peek-right-num">Hal. 2</span> <i class="fa-solid fa-arrow-right"></i>
                             </div>
-                            <div id="peek-right-title" class="font-serif text-xs font-bold text-slate-800 truncate mt-0.5">Judul Berikutnya</div>
-                            <div id="peek-right-snippet" class="font-caveat text-sm text-slate-600 line-clamp-2 leading-tight mt-0.5">Cuplikan isi...</div>
+                            <div id="peek-right-title" class="font-display text-xs font-bold text-ink truncate mt-0.5">Judul Berikutnya</div>
+                            <div id="peek-right-snippet" class="font-caveat text-base text-zinc-800 line-clamp-2 leading-tight mt-0.5">Cuplikan isi...</div>
                         </div>
                     </div>
 
@@ -710,17 +729,20 @@
             </div>
         </div>
 
-        <!-- Petunjuk Singkat di Bawah Buku -->
-        <p class="text-slate-400 text-xs mt-6 text-center max-w-xl px-4 leading-relaxed">
-            Tips: Arahkan kursor ke <strong class="text-gold-antique">lipatan sudut kertas di pojok bawah</strong> untuk mengintip halaman lain, atau <strong class="text-gold-antique">seret (drag) & klik</strong> sudut kertas untuk melipat halaman secara realistis.
-        </p>
+        <!-- Petunjuk Singkat di Bawah Buku (Badge Neo-Brutalist) -->
+        <div class="mt-7 bg-white border-2 border-ink shadow-brutal-sm rounded-xl px-4 py-2.5 max-w-xl mx-4 text-center">
+            <p class="text-ink text-xs font-mono leading-relaxed">
+                <span class="bg-brutal-yellow border border-ink px-1.5 py-0.5 rounded font-bold mr-1">TIPS</span>
+                Arahkan kursor ke <strong class="underline decoration-brutal-pink decoration-2">lipatan sudut kertas di pojok bawah</strong> untuk mengintip halaman lain, atau <strong>seret (drag) & klik</strong> sudut kertas untuk melipat halaman!
+            </p>
+        </div>
     </main>
 
     <script>
         /**
-         * Aplikasi Buku Catatan Klasik Navy Blue ('Jurnal Navy')
+         * Aplikasi Buku Catatan Kreatif Neo-Brutalist ('Jurnal Kreatif')
          * Fitur: Penulisan Teks Bergaris, Kanvas Tulis Tangan, Animasi 3D Lipatan Kertas,
-         * serta Sudut Kertas Interaktif (Hover Peek & Drag-to-Fold).
+         * Sudut Kertas Interaktif (Hover Peek & Drag-to-Fold), Rekam Suara, & Ekspor PNG.
          */
 
         // State Aplikasi
@@ -741,14 +763,14 @@
         const ctx = canvas.getContext('2d');
         let isDrawing = false;
         let drawTool = 'pen'; // 'pen' | 'highlighter' | 'eraser'
-        let drawColor = '#0f172a';
+        let drawColor = '#111111';
         let drawHistory = [];
         let saveTimeout = null;
 
         // State Gaya Teks
         let currentFont = 'font-caveat';
         let currentSize = 'text-2xl';
-        let currentTextColor = '#172554';
+        let currentTextColor = '#111111';
 
         // Format Tanggal Bahasa Indonesia
         function getFormattedDate() {
@@ -794,20 +816,20 @@
                     id: Date.now(),
                     title: 'Catatan Pertamaku',
                     date: getFormattedDate(),
-                    content: 'Selamat datang di Jurnal Navy!\n\nAnda bisa mengetik langsung di atas garis kertas ini atau menekan tombol "Coret / Tulis Tangan" untuk menulis bebas dengan pena.\n\nCoba arahkan kursor ke pojok kanan bawah kertas untuk mengintip halaman berikutnya, lalu klik atau seret sudutnya untuk melipat halaman!',
+                    content: 'Selamat datang di Jurnal Kreatif!\n\nAnda bisa mengetik langsung di atas garis kertas ini, merekam suara menjadi catatan, atau menekan tombol "Coret / Tulis Tangan" untuk menggambar bebas dengan pena.\n\nCoba arahkan kursor ke pojok kanan bawah kertas untuk mengintip halaman berikutnya, lalu klik atau seret sudutnya untuk melipat halaman!',
                     font: 'font-caveat',
                     size: 'text-2xl',
-                    textColor: '#172554',
+                    textColor: '#111111',
                     drawing: null
                 },
                 {
                     id: Date.now() + 1,
-                    title: 'Rencana & Ide Kreatif',
+                    title: 'Rencana & Ide Proyek',
                     date: getFormattedDate(),
-                    content: 'Halaman kedua ini siap diisi dengan ide-ide cemerlang Anda.\n\n• Gunakan Stabilo kuning untuk menandai poin penting.\n• Seret sudut kiri bawah kertas kapan saja untuk kembali ke halaman pertama.',
+                    content: 'Halaman kedua ini siap diisi dengan ide-ide kreatif dan catatan proyek Anda.\n\n• Gunakan Stabilo kuning untuk menandai poin penting.\n• Seret sudut kiri bawah kertas kapan saja untuk kembali ke halaman pertama.',
                     font: 'font-patrick',
                     size: 'text-2xl',
-                    textColor: '#1e293b',
+                    textColor: '#111111',
                     drawing: null
                 }
             ];
@@ -823,7 +845,7 @@
                     currentPageIndex
                 }));
                 const statusEl = document.getElementById('save-status');
-                statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> Tersimpan otomatis';
+                statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-brutal-lime border border-ink inline-block"></span> Tersimpan otomatis';
             } catch (e) {
                 showToast('Penyimpanan penuh, pertimbangkan menghapus halaman lama.', 'warning');
             }
@@ -834,24 +856,24 @@
         // =========================================================
 
         function capturePageSnapshot(pageObj, pageIdx) {
-            const title = escapeHtml(pageObj.title || 'Catatan Tanpa Judul');
+            const title = escapeHtml(pageObj.title || 'CATATAN TANPA JUDUL');
             const date = escapeHtml(pageObj.date || '');
             const content = escapeHtml(pageObj.content || '');
             const fontClass = pageObj.font || 'font-caveat';
             const sizeClass = pageObj.size || 'text-2xl';
-            const textColor = pageObj.textColor || '#172554';
+            const textColor = pageObj.textColor || '#111111';
             const drawingImg = pageObj.drawing
                 ? `<img src="${pageObj.drawing}" class="absolute inset-0 w-full h-full object-fill pointer-events-none" />`
                 : '';
 
             return `
                 <div class="notebook-paper w-full h-full flex flex-col relative overflow-hidden">
-                    <div class="pl-11 sm:pl-16 pr-4 sm:pr-8 pt-5 pb-2 border-b-2 border-slate-300/80 bg-paper-aged/40">
-                        <div class="flex items-center justify-between text-xs sm:text-sm text-slate-600 mb-2">
-                            <span class="bg-white/60 px-2.5 py-1 rounded-lg border border-slate-300/70">${date}</span>
-                            <span class="font-serif italic font-semibold text-navy-850 bg-gold-antique/20 px-3 py-0.5 rounded-full">Halaman ${pageIdx + 1}</span>
+                    <div class="pl-11 sm:pl-16 pr-4 sm:pr-8 pt-5 pb-3 border-b-2 border-ink bg-paper-aged/90">
+                        <div class="flex items-center justify-between text-xs sm:text-sm text-ink mb-2">
+                            <span class="bg-white px-2.5 py-1 rounded-lg border-2 border-ink font-mono font-bold text-xs">${date}</span>
+                            <span class="font-mono font-bold text-ink bg-brutal-yellow border-2 border-ink px-3 py-0.5 rounded-full text-xs">Halaman ${pageIdx + 1}</span>
                         </div>
-                        <div class="font-serif text-xl sm:text-2xl font-bold text-navy-900 py-1 truncate">${title}</div>
+                        <div class="font-heavy text-xl sm:text-2xl text-ink py-1 truncate">${title}</div>
                     </div>
                     <div class="relative flex-1 w-full">
                         <div class="lined-textarea ${fontClass} ${sizeClass} w-full h-full pl-11 sm:pl-16 pr-4 sm:pr-8 whitespace-pre-wrap break-words" style="color: ${textColor};">${content}</div>
@@ -880,33 +902,31 @@
             flipLayer.className = 'flip-sheet-3d';
 
             if (direction === 'next') {
-                // Halaman lama berada di depan dan melipat ke kiri; halaman baru langsung dimuat di bawahnya
                 const frontFace = document.createElement('div');
                 frontFace.className = 'flip-sheet-front';
                 frontFace.innerHTML = capturePageSnapshot(oldPage, oldIdx) +
-                    `<div class="absolute inset-0 bg-gradient-to-l from-black/15 via-transparent to-white/25 pointer-events-none"></div>`;
+                    `<div class="absolute inset-0 bg-gradient-to-l from-black/10 via-transparent to-white/25 pointer-events-none"></div>`;
 
                 const backFace = document.createElement('div');
                 backFace.className = 'flip-sheet-back flex items-center justify-center p-8';
                 backFace.innerHTML = `
-                    <div class="w-full h-full border border-slate-300/50 rounded-xl flex flex-col items-center justify-center opacity-40 select-none">
-                        <i class="fa-solid fa-feather-pointed text-3xl text-navy-850 mb-2"></i>
-                        <span class="font-serif italic text-sm text-navy-900">Jurnal Navy • Lembar ${oldIdx + 1}</span>
+                    <div class="w-full h-full border-2 border-dashed border-ink/40 rounded-xl flex flex-col items-center justify-center select-none bg-brutal-yellow/20">
+                        <div class="w-12 h-12 rounded-xl bg-brutal-pink border-2 border-ink shadow-brutal-xs flex items-center justify-center mb-2">
+                            <i class="fa-solid fa-feather-pointed text-xl text-ink"></i>
+                        </div>
+                        <span class="font-mono font-bold text-xs uppercase text-ink bg-white border border-ink px-3 py-1 rounded-full">Jurnal Kreatif • Lembar ${oldIdx + 1}</span>
                     </div>
                 `;
 
                 flipLayer.appendChild(frontFace);
                 flipLayer.appendChild(backFace);
 
-                // Muat halaman tujuan di lapisan dasar agar terlihat tersingkap saat kertas dilipat
                 loadPage(targetIndex, false);
 
-                // Jalankan animasi lipatan ke kiri
                 flipLayer.classList.remove('hidden');
                 void flipLayer.offsetWidth;
                 flipLayer.classList.add('anim-fold-next');
             } else {
-                // Halaman baru melipat balik dari kiri ke kanan menutupi halaman lama
                 const frontFace = document.createElement('div');
                 frontFace.className = 'flip-sheet-front';
                 frontFace.innerHTML = capturePageSnapshot(newPage, targetIndex) +
@@ -915,9 +935,11 @@
                 const backFace = document.createElement('div');
                 backFace.className = 'flip-sheet-back flex items-center justify-center p-8';
                 backFace.innerHTML = `
-                    <div class="w-full h-full border border-slate-300/50 rounded-xl flex flex-col items-center justify-center opacity-40 select-none">
-                        <i class="fa-solid fa-feather-pointed text-3xl text-navy-850 mb-2"></i>
-                        <span class="font-serif italic text-sm text-navy-900">Jurnal Navy • Lembar ${targetIndex + 1}</span>
+                    <div class="w-full h-full border-2 border-dashed border-ink/40 rounded-xl flex flex-col items-center justify-center select-none bg-brutal-mint/20">
+                        <div class="w-12 h-12 rounded-xl bg-brutal-yellow border-2 border-ink shadow-brutal-xs flex items-center justify-center mb-2">
+                            <i class="fa-solid fa-feather-pointed text-xl text-ink"></i>
+                        </div>
+                        <span class="font-mono font-bold text-xs uppercase text-ink bg-white border border-ink px-3 py-1 rounded-full">Jurnal Kreatif • Lembar ${targetIndex + 1}</span>
                     </div>
                 `;
 
@@ -928,7 +950,6 @@
                 void flipLayer.offsetWidth;
                 flipLayer.classList.add('anim-fold-prev');
 
-                // Muat halaman tujuan tepat saat lipatan mendarat
                 setTimeout(() => {
                     loadPage(targetIndex, false);
                 }, 460);
@@ -962,7 +983,7 @@
             // Terapkan gaya tulisan halaman tersebut
             currentFont = page.font || 'font-caveat';
             currentSize = page.size || 'text-2xl';
-            currentTextColor = page.textColor || '#172554';
+            currentTextColor = page.textColor || '#111111';
 
             document.getElementById('font-family-select').value = currentFont;
             document.getElementById('font-size-select').value = currentSize;
@@ -1034,9 +1055,8 @@
                 document.getElementById('peek-right-title').textContent = nextPageObj.title.trim() || `Halaman #${currentPageIndex + 2}`;
                 document.getElementById('peek-right-snippet').textContent = nextPageObj.content.trim() || (nextPageObj.drawing ? '[Coretan Tangan]' : 'Halaman kosong');
             } else {
-                // Halaman terakhir: tampilkan lipatan tipis dengan tanda '+' untuk menambah halaman baru
                 plusBadge.classList.remove('hidden');
-                cornerRight.style.opacity = '0.85';
+                cornerRight.style.opacity = '0.95';
                 document.getElementById('peek-right-num').textContent = `Halaman Baru`;
                 document.getElementById('peek-right-title').textContent = `+ Tambah Lembar #${pages.length + 1}`;
                 document.getElementById('peek-right-snippet').textContent = 'Klik atau seret lipatan ini untuk membuka lembar baru';
@@ -1075,8 +1095,7 @@
                 const dy = startY - pt.clientY;
                 movedDistance = Math.max(Math.abs(dx), Math.abs(dy));
 
-                // Perbesar ukuran lipatan mengikuti tarikan jari/mouse pengguna
-                const pullAmount = Math.max(56, Math.min(340, 56 + Math.max(dx, dy) * 1.15));
+                const pullAmount = Math.max(58, Math.min(340, 58 + Math.max(dx, dy) * 1.15));
                 cornerEl.style.width = `${pullAmount}px`;
                 cornerEl.style.height = `${pullAmount}px`;
             };
@@ -1084,12 +1103,11 @@
             const onPointerUp = () => {
                 if (!dragging) return;
                 dragging = false;
-                const finalSize = parseFloat(cornerEl.style.width) || 56;
+                const finalSize = parseFloat(cornerEl.style.width) || 58;
                 cornerEl.style.transition = '';
                 cornerEl.style.width = '';
                 cornerEl.style.height = '';
 
-                // Jika diklik singkat (< 10px) atau diseret melewati ambang lipatan (> 185px), balik halaman!
                 if (movedDistance < 10 || finalSize > 185) {
                     if (direction === 'next') {
                         nextPage();
@@ -1141,7 +1159,7 @@
             page.size = currentSize;
             page.textColor = currentTextColor;
 
-            document.getElementById('save-status').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block animate-pulse"></span> Menyimpan...';
+            document.getElementById('save-status').innerHTML = '<span class="w-2 h-2 rounded-full bg-brutal-yellow border border-ink inline-block animate-pulse"></span> Menyimpan...';
             
             clearTimeout(saveTimeout);
             saveTimeout = setTimeout(() => {
@@ -1164,7 +1182,6 @@
             const newHeight = Math.max(648, textarea.scrollHeight + 36);
             textarea.style.height = newHeight + 'px';
 
-            // Jika tinggi kertas bertambah, sesuaikan kanvas tanpa menghapus gambar
             if (Math.abs(newHeight - prevHeight) > 5) {
                 const tempImg = canvas.toDataURL();
                 canvas.height = newHeight;
@@ -1184,8 +1201,8 @@
             const badge = document.getElementById('mode-badge');
 
             if (mode === 'text') {
-                btnText.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-2 bg-gold-antique text-navy-950 shadow';
-                btnDraw.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-2 text-slate-300 hover:text-white';
+                btnText.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs font-display font-bold uppercase transition flex items-center gap-2 bg-brutal-yellow text-ink border-2 border-ink shadow-brutal-xs';
+                btnDraw.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs font-display font-bold uppercase transition flex items-center gap-2 text-zinc-700 hover:bg-zinc-100 border-2 border-transparent';
                 
                 toolbarText.classList.remove('hidden');
                 toolbarText.classList.add('flex');
@@ -1194,11 +1211,11 @@
 
                 canvas.classList.add('pointer-events-none');
                 canvas.classList.remove('cursor-pen');
-                badge.innerHTML = '<i class="fa-solid fa-keyboard text-navy-850"></i> Mode Ketik Aktif';
+                badge.innerHTML = '<i class="fa-solid fa-keyboard"></i> Mode Ketik Aktif';
                 document.getElementById('note-textarea').focus();
             } else {
-                btnDraw.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-2 bg-gold-antique text-navy-950 shadow';
-                btnText.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-2 text-slate-300 hover:text-white';
+                btnDraw.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs font-display font-bold uppercase transition flex items-center gap-2 bg-brutal-yellow text-ink border-2 border-ink shadow-brutal-xs';
+                btnText.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs font-display font-bold uppercase transition flex items-center gap-2 text-zinc-700 hover:bg-zinc-100 border-2 border-transparent';
 
                 toolbarDraw.classList.remove('hidden');
                 toolbarDraw.classList.add('flex');
@@ -1207,7 +1224,7 @@
 
                 canvas.classList.remove('pointer-events-none');
                 canvas.classList.add('cursor-pen');
-                badge.innerHTML = '<i class="fa-solid fa-pen-nib text-rose-700"></i> Mode Tulis Tangan Aktif';
+                badge.innerHTML = '<i class="fa-solid fa-pen-nib text-rose-600"></i> Mode Tulis Tangan Aktif';
             }
         }
 
@@ -1222,9 +1239,9 @@
         function setTextColor(color, btnEl) {
             currentTextColor = color;
             document.querySelectorAll('.ink-text-btn').forEach(b => {
-                b.classList.remove('ring-2', 'ring-gold-antique', 'ring-offset-2', 'ring-offset-navy-800');
+                b.classList.remove('ring-2', 'ring-brutal-yellow', 'ring-offset-2', 'ring-offset-brutal-bg');
             });
-            btnEl.classList.add('ring-2', 'ring-gold-antique', 'ring-offset-2', 'ring-offset-navy-800');
+            btnEl.classList.add('ring-2', 'ring-brutal-yellow', 'ring-offset-2', 'ring-offset-brutal-bg');
             applyTextClasses();
             saveCurrentPage();
         }
@@ -1266,9 +1283,9 @@
             tools.forEach(t => {
                 const btn = document.getElementById(`tool-${t}`);
                 if (t === tool) {
-                    btn.className = 'px-3 py-1.5 rounded-lg bg-gold-antique text-navy-950 text-xs font-semibold flex items-center gap-1.5 shadow';
+                    btn.className = 'px-3 py-1.5 rounded-lg bg-brutal-yellow text-ink border-2 border-ink shadow-brutal-xs text-xs font-display font-bold uppercase flex items-center gap-1.5';
                 } else {
-                    btn.className = 'px-3 py-1.5 rounded-lg bg-navy-900 text-slate-300 hover:text-white border border-slate-600 text-xs font-medium flex items-center gap-1.5';
+                    btn.className = 'px-3 py-1.5 rounded-lg bg-white text-ink hover:bg-zinc-100 border-2 border-ink text-xs font-display font-bold uppercase flex items-center gap-1.5';
                 }
             });
         }
@@ -1277,9 +1294,9 @@
             drawColor = color;
             if (drawTool === 'eraser') setDrawTool('pen');
             document.querySelectorAll('.ink-draw-btn').forEach(b => {
-                b.classList.remove('ring-2', 'ring-gold-antique', 'ring-offset-2', 'ring-offset-navy-800');
+                b.classList.remove('ring-2', 'ring-brutal-yellow', 'ring-offset-2', 'ring-offset-brutal-bg');
             });
-            btnEl.classList.add('ring-2', 'ring-gold-antique', 'ring-offset-2', 'ring-offset-navy-800');
+            btnEl.classList.add('ring-2', 'ring-brutal-yellow', 'ring-offset-2', 'ring-offset-brutal-bg');
         }
 
         function getPointerPos(e) {
@@ -1339,7 +1356,7 @@
                 ctx.globalCompositeOperation = 'multiply';
                 ctx.strokeStyle = drawColor;
                 ctx.lineWidth = baseSize * 4;
-                ctx.globalAlpha = 0.25;
+                ctx.globalAlpha = 0.35;
             } else {
                 ctx.globalCompositeOperation = 'source-over';
                 ctx.strokeStyle = drawColor;
@@ -1499,21 +1516,21 @@
                         flipToPage(idx);
                     }
                 };
-                item.className = `p-3 rounded-xl border cursor-pointer transition ${
+                item.className = `p-3 rounded-xl border-2 border-ink cursor-pointer transition ${
                     isActive 
-                        ? 'bg-navy-850 border-gold-antique shadow-md' 
-                        : 'bg-navy-900/70 border-slate-800 hover:border-slate-600'
+                        ? 'bg-brutal-yellow shadow-brutal-sm' 
+                        : 'bg-white hover:bg-brutal-sky/40 shadow-brutal-xs'
                 }`;
 
                 item.innerHTML = `
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[11px] font-semibold ${isActive ? 'text-gold-antique' : 'text-slate-400'}">
+                        <span class="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded border border-ink ${isActive ? 'bg-brutal-pink text-ink' : 'bg-brutal-mint text-ink'}">
                             Hal. ${idx + 1} ${!isActive ? '• Siap dilipat' : '• Dibuka'}
                         </span>
-                        <span class="text-[10px] text-slate-500">${page.date}</span>
+                        <span class="text-[10px] font-mono text-zinc-600">${page.date}</span>
                     </div>
-                    <h4 class="font-serif font-semibold text-sm text-paper-cream truncate">${escapeHtml(titleText)}</h4>
-                    <p class="text-xs text-slate-400 truncate mt-0.5">${escapeHtml(previewText)}</p>
+                    <h4 class="font-display font-bold text-sm text-ink truncate mt-1">${escapeHtml(titleText)}</h4>
+                    <p class="text-xs text-zinc-700 truncate mt-0.5">${escapeHtml(previewText)}</p>
                 `;
                 listEl.appendChild(item);
             });
@@ -1530,10 +1547,10 @@
             const eCtx = exportCanvas.getContext('2d');
 
             // 1. Latar Kertas Krem
-            eCtx.fillStyle = '#fdfbf7';
+            eCtx.fillStyle = '#fffef9';
             eCtx.fillRect(0, 0, width, height);
 
-            // 2. Garis Horizontal & Margin Merah
+            // 2. Garis Horizontal & Margin Coral Pink
             eCtx.strokeStyle = '#cbd5e1';
             eCtx.lineWidth = 1;
             for (let y = 140; y < height; y += 36) {
@@ -1542,7 +1559,7 @@
                 eCtx.lineTo(width, y);
                 eCtx.stroke();
             }
-            eCtx.strokeStyle = '#fda4af';
+            eCtx.strokeStyle = '#ff7aa2';
             eCtx.lineWidth = 2;
             eCtx.beginPath();
             eCtx.moveTo(75, 0);
@@ -1550,22 +1567,21 @@
             eCtx.stroke();
 
             // 3. Header Tanggal & Judul
-            eCtx.fillStyle = '#475569';
-            eCtx.font = '16px Inter, sans-serif';
+            eCtx.fillStyle = '#111111';
+            eCtx.font = 'bold 15px "JetBrains Mono", monospace';
             eCtx.fillText(page.date || '', 95, 45);
-            eCtx.fillText(`Halaman ${currentPageIndex + 1}`, width - 170, 45);
+            eCtx.fillText(`Halaman ${currentPageIndex + 1}`, width - 190, 45);
 
-            eCtx.fillStyle = '#0f172a';
-            eCtx.font = 'bold 28px "Playfair Display", serif';
+            eCtx.fillStyle = '#111111';
+            eCtx.font = 'bold 28px "Archivo Black", sans-serif';
             eCtx.fillText(page.title || 'Catatan', 95, 92);
 
             // 4. Tulis Isi Teks ke Kanvas Ekspor
-            eCtx.fillStyle = page.textColor || '#1e293b';
+            eCtx.fillStyle = page.textColor || '#111111';
             eCtx.font = '24px "Caveat", cursive';
             const lines = (page.content || '').split('\n');
             let cursorY = 132;
             lines.forEach(line => {
-                // Bungkus teks panjang sederhana
                 const words = line.split(' ');
                 let currentLine = '';
                 words.forEach(word => {
@@ -1594,7 +1610,7 @@
             showToast('Halaman berhasil diunduh sebagai gambar!');
         }
 
-        // Helper Keamanan HTML & Notifikasi Toast
+        // Helper Keamanan HTML
         function escapeHtml(str) {
             return str.replace(/[&<>"']/g, m => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -1613,8 +1629,8 @@
             voiceInterimTranscript = '';
             const transcriptEl = document.getElementById('voice-transcript');
             transcriptEl.textContent = 'Hasil transkripsi akan muncul di sini...';
-            transcriptEl.classList.add('text-slate-500');
-            transcriptEl.classList.remove('text-paper-cream');
+            transcriptEl.classList.add('text-zinc-400');
+            transcriptEl.classList.remove('text-ink');
 
             document.getElementById('voice-status').textContent = 'Siap merekam. Tekan "Mulai" lalu bicara.';
             document.getElementById('voice-pulse').classList.add('hidden');
@@ -1623,8 +1639,8 @@
             document.getElementById('voice-btn-insert').disabled = true;
 
             const micIcon = document.getElementById('voice-mic-icon');
-            micIcon.classList.remove('animate-pulse', 'text-rose-400');
-            micIcon.classList.add('text-gold-antique');
+            micIcon.classList.remove('animate-pulse', 'bg-brutal-yellow');
+            micIcon.classList.add('bg-brutal-pink');
         }
 
         function closeVoiceModal() {
@@ -1641,7 +1657,6 @@
                 return;
             }
 
-            // Hentikan sesi sebelumnya jika ada
             if (voiceRecognition) {
                 try { voiceRecognition.stop(); } catch (e) {}
                 voiceRecognition = null;
@@ -1664,8 +1679,8 @@
                 document.getElementById('voice-btn-stop').classList.remove('hidden');
 
                 const micIcon = document.getElementById('voice-mic-icon');
-                micIcon.classList.add('animate-pulse', 'text-rose-400');
-                micIcon.classList.remove('text-gold-antique');
+                micIcon.classList.add('animate-pulse', 'bg-brutal-yellow');
+                micIcon.classList.remove('bg-brutal-pink');
             };
 
             voiceRecognition.onresult = (event) => {
@@ -1680,8 +1695,8 @@
                 }
 
                 const transcriptEl = document.getElementById('voice-transcript');
-                transcriptEl.classList.remove('text-slate-500');
-                transcriptEl.classList.add('text-paper-cream');
+                transcriptEl.classList.remove('text-zinc-400');
+                transcriptEl.classList.add('text-ink');
                 const combined = (voiceFinalTranscript + voiceInterimTranscript).trim();
                 transcriptEl.textContent = combined || '...';
 
@@ -1704,8 +1719,8 @@
                 document.getElementById('voice-btn-stop').classList.add('hidden');
 
                 const micIcon = document.getElementById('voice-mic-icon');
-                micIcon.classList.remove('animate-pulse', 'text-rose-400');
-                micIcon.classList.add('text-gold-antique');
+                micIcon.classList.remove('animate-pulse', 'bg-brutal-yellow');
+                micIcon.classList.add('bg-brutal-pink');
 
                 const statusEl = document.getElementById('voice-status');
                 if (voiceFinalTranscript.trim()) {
@@ -1743,6 +1758,7 @@
             closeVoiceModal();
         }
 
+        // Notifikasi Toast
         let toastTimer = null;
         function showToast(msg, type = 'success') {
             const toast = document.getElementById('toast');
@@ -1750,14 +1766,20 @@
             const iconEl = document.getElementById('toast-icon');
 
             msgEl.textContent = msg;
-            iconEl.className = type === 'warning' 
-                ? 'fa-solid fa-triangle-exclamation text-amber-400' 
-                : 'fa-solid fa-circle-check text-gold-antique';
+            if (type === 'warning') {
+                toast.classList.remove('bg-brutal-yellow');
+                toast.classList.add('bg-brutal-pink');
+                iconEl.className = 'fa-solid fa-triangle-exclamation text-ink text-base';
+            } else {
+                toast.classList.remove('bg-brutal-pink');
+                toast.classList.add('bg-brutal-yellow');
+                iconEl.className = 'fa-solid fa-circle-check text-ink text-base';
+            }
 
-            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.remove('translate-y-24', 'opacity-0');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.add('translate-y-24', 'opacity-0');
             }, 2600);
         }
     </script>
